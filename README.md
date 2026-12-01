@@ -4,10 +4,13 @@ Todos os comandos abaixo partem da **raiz deste repositório**, no frontend do A
 
 ## 1. Preparação
 
+Os dois repositórios ficam **lado a lado** no home (o `hello.job` usa `../lad-go-mpi/bin/01-hello`):
+
 ```bash
-cd ..
-git clone https://github.com/mvneves/lad-go-mpi.git      # ao lado deste repositório
-cd lad-go-mpi && source setup.sh && make && cd ../<este-repositorio>
+cd ~
+git clone https://github.com/sandrobcs/t2-fppd.git
+git clone https://github.com/mvneves/lad-go-mpi.git
+cd lad-go-mpi && source setup.sh && make && cd ../t2-fppd
 ```
 
 ## 2. Compilar (no frontend; nunca medir lá)
