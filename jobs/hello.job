@@ -1,0 +1,18 @@
+#!/bin/bash
+#SBATCH -J hello
+#SBATCH -N 2
+#SBATCH --ntasks-per-node=1
+#SBATCH -t 00:10:00
+#SBATCH -o saidas/%x.%j.out
+
+cd "$SLURM_SUBMIT_DIR"   # submeter sempre da raiz do repositório
+export PKG_CONFIG_PATH=/LADAPPs/OpenMPI/openmpi-4.1.1/lib/pkgconfig
+
+echo "Início: $(date)"
+echo "Job:    $SLURM_JOB_ID"
+echo "Nós:    $SLURM_JOB_NODELIST"
+
+mpirun -np 2 ../lad-go-mpi/bin/01-hello
+srun -N1 -n1 lscpu
+
+echo "Fim:    $(date)"

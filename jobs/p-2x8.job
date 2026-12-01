@@ -1,0 +1,21 @@
+#!/bin/bash
+#SBATCH -J p-2x8
+#SBATCH -N 2
+#SBATCH --ntasks-per-node=8
+#SBATCH --exclusive
+#SBATCH -t 01:00:00
+#SBATCH -o saidas/%x.%j.out
+
+cd "$SLURM_SUBMIT_DIR"   # submeter sempre da raiz do repositório
+export PKG_CONFIG_PATH=/LADAPPs/OpenMPI/openmpi-4.1.1/lib/pkgconfig   # igual ao setup.sh
+
+echo "Início: $(date)"
+echo "Job:    $SLURM_JOB_ID"
+echo "Nós:    $SLURM_JOB_NODELIST"
+
+for r in $(seq 1 10); do
+  echo "== Repetição $r"
+  mpirun -np 16 --map-by ppr:8:node --bind-to core ./paralelo/paralelo
+done
+
+echo "Fim:    $(date)"
