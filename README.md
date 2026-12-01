@@ -21,13 +21,13 @@ export PKG_CONFIG_PATH=/LADAPPs/OpenMPI/openmpi-4.1.1/lib/pkgconfig
 ## 3. Validar a correção (N pequeno, só para validar)
 
 ```bash
-salloc -N 1 -n 4
-mpirun -np 4 ./paralelo/paralelo -n 503     # 503 não é divisível por 2, 4, 8...
+salloc -N 1 -n 8
 ./sequencial/sequencial -n 503
+for p in 1 3 4 7; do mpirun -np $p ./paralelo/paralelo -n 503; done
 exit
 ```
 
-A seção "Verificação" (cantos e checksum) deve ser idêntica nas duas saídas.
+503 não é divisível por 2, 3, 4, 7 ou 8, então isso exercita o resto da divisão em blocos. A seção "Verificação" (cantos e checksum) deve ser **idêntica** à do sequencial em todas as execuções. Se alguma diferir, não submeta os jobs de medição.
 
 ## 4. Submeter os jobs
 
@@ -41,6 +41,8 @@ sbatch jobs/sequencial.job
 sbatch jobs/p-1x8.job      # exemplo
 ```
 
+**Submeta o `sequencial` primeiro e confira o tempo de uma repetição no `.out`.** Se passar de ~6 minutos, as 10 repetições estouram o `-t 01:00:00`: aumente o `-t` em todos os jobs antes de submeter os demais.
+
 Cada job paralelo roda 10 repetições. Se 1 hora não bastar, aumente `-t` no `.job`.
 
 **Opções de binding:** se o `mpirun` do cluster rejeitar alguma opção (`--map-by`, `--bind-to`, `--oversubscribe`), simplifique para o que funcionar e **anote a mudança aqui**.
@@ -49,7 +51,7 @@ Mudanças feitas nos jobs: _(nenhuma até agora)_
 
 ## 5. Coletar saídas
 
-Os `.out` aparecem em `saidas/`. **Não editar.** Ao final:
+Os `.out` aparecem em `saidas/`. **Não editar.** Os binários compilados não são versionados (ver `.gitignore`). Ao final:
 
 ```bash
 git add saidas/ && git commit -m "Saídas dos jobs"

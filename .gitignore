@@ -1,0 +1,7 @@
+# Binários gerados no cluster
+paralelo/paralelo
+sequencial/sequencial
+
+# Lixo de sistema
+.DS_Store
+__MACOSX/
